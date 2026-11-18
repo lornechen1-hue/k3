@@ -219,6 +219,30 @@
         .search-box::placeholder { color: #999; }
         .search-box:focus { border-color: #111; }
 
+        /* ===== 热搜词标签 ===== */
+        .top-searches {
+            display: none; /* 默认隐藏，有数据时显示 */
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #888;
+        }
+        .search-tag {
+            background: #f5f5f5;
+            color: #333;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+        .search-tag:hover {
+            background: #111;
+            color: #fff;
+        }
+
         /* ===== 价格筛选区域 ===== */
         .filter-section {
             display: flex;
@@ -593,9 +617,11 @@
             </div>
         </div>
 
-        <!-- ===== 搜索框 ===== -->
+        <!-- ===== 搜索框 & 热搜词 ===== -->
         <div class="search-wrapper">
             <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search product names..." />
+            <!-- 动态注入热搜词标签 -->
+            <div class="top-searches" id="topSearchesContainer"></div>
         </div>
 
         <!-- ===== 价格筛选区域 ===== -->
@@ -662,7 +688,8 @@
                 catAccessories: "ACCESSORIES", catJackets: "JACKETS", catOther: "OTHER", loading: "⏳ Loading products...",
                 noResult: "😕 No matching products found", errorLoad: "❌ Load failed, please check network",
                 buyBtn: "Buy Now", chooseAgent: "Select Agent to Buy", agentSubtitle: "Choose your preferred purchasing platform",
-                alertGuide: "📖 Buying Guide link pending configuration.", alertTiktok: "📱 TikTok link pending configuration."
+                alertGuide: "📖 Buying Guide link pending configuration.", alertTiktok: "📱 TikTok link pending configuration.",
+                topSearches: "Top Searches:"
             },
             zh: {
                 online: "在线", buyingGuide: "购买指南", bannerTitle1: "注册立享", bannerTitle2: "优惠券",
@@ -672,9 +699,9 @@
                 catAccessories: "配饰", catJackets: "夹克", catOther: "其他", loading: "⏳ 加载商品中...",
                 noResult: "😕 没有找到匹配的商品", errorLoad: "❌ 加载失败，请检查网络",
                 buyBtn: "立即购买", chooseAgent: "选择购买平台", agentSubtitle: "请选择您偏好的代购平台进行购买",
-                alertGuide: "📖 购买指南链接待配置。", alertTiktok: "📱 TikTok 链接待配置。"
+                alertGuide: "📖 购买指南链接待配置。", alertTiktok: "📱 TikTok 链接待配置。",
+                topSearches: "大家都在搜："
             }
-            // 其他语言保持原样，这里为了篇幅省略，实际使用请保留你原来完整的语言字典
         };
 
         let currentLang = 'en'; 
@@ -691,6 +718,10 @@
             if (searchInput && translations[lang]) searchInput.placeholder = translations[lang].searchPlaceholder;
             document.getElementById('minPrice').placeholder = lang === 'zh' ? '最低' : 'Min';
             document.getElementById('maxPrice').placeholder = lang === 'zh' ? '最高' : 'Max';
+            
+            // 重新渲染热搜词（更新前缀文字）
+            renderTopSearches();
+            
             if (!isLoading) renderProducts();
         }
 
@@ -703,7 +734,6 @@
         // ============================================================
         const BLOGGER_CONFIG = {
             'default': { affcode: '4y5ft', coupon1: 'PICKLE', coupon2: 'PICKLE20', discount1: '$15 off', discount2: '20% off' }
-            // 可根据需要添加其他博主
         };
 
         function getRefParam() {
@@ -736,6 +766,7 @@
         const maxPriceInput = document.getElementById('maxPrice');
         const applyPriceBtn = document.getElementById('applyPriceFilter');
         const resetPriceBtn = document.getElementById('resetPriceFilter');
+        const topSearchesContainer = document.getElementById('topSearchesContainer');
 
         let allProducts = [];
         let currentCategory = 'all';
@@ -746,26 +777,63 @@
 
         // --- 搜索记录功能 ---
         let searchHistory = JSON.parse(localStorage.getItem('kako_search_history') || '{}');
-        window.getTopSearches = function() {
+        
+        function renderTopSearches() {
             const sorted = Object.entries(searchHistory).sort((a, b) => b[1] - a[1]).slice(0, 5);
-            console.table(sorted.map(item => ({ Keyword: item[0], Count: item[1] })));
-            return sorted;
-        };
+            
+            if (sorted.length === 0) {
+                topSearchesContainer.style.display = 'none';
+                return;
+            }
+            
+            const tagsHTML = sorted.map(item => 
+                `<span class="search-tag" onclick="triggerSearch('${item[0]}')">${item[0]}</span>`
+            ).join('');
+            
+            const label = translations[currentLang].topSearches || "Top Searches:";
+            topSearchesContainer.style.display = 'flex';
+            topSearchesContainer.innerHTML = `<span style="margin-right: 4px;">${label}</span> ${tagsHTML}`;
+        }
 
-        // --- 提取链接并生成多代理链接 ---
+        // 点击热搜标签触发搜索
+        window.triggerSearch = function(keyword) {
+            searchInput.value = keyword;
+            currentKeyword = keyword;
+            if (!isLoading) renderProducts();
+        }
+
+        // --- 提取链接并生成多代理链接 (纯净增强版) ---
         function generateAgentLinks(originalUrl) {
-            // 尝试提取数字 ID (兼容微店、淘宝等常见格式)
             let itemId = '';
-            const match = originalUrl.match(/itemID=(\d+)/i) || originalUrl.match(/id=(\d+)/i) || originalUrl.match(/item\/(\d+)/i);
-            if (match) itemId = match[1];
             
+            // 1. 尝试使用 URL 对象提取 (最准)
+            try {
+                const urlObj = new URL(originalUrl);
+                itemId = urlObj.searchParams.get('itemID') || urlObj.searchParams.get('id');
+            } catch (e) {
+                // 2. 兜底正则匹配
+                const match = originalUrl.match(/itemID(?:=|%3D)(\d+)/i) || originalUrl.match(/id(?:=|%3D)(\d+)/i);
+                if (match) itemId = match[1];
+            }
+
             const encodedUrl = encodeURIComponent(originalUrl);
-            
+
+            // 3. 容错机制：如果找不到 ID，只给 KakoBuy 传原链接，其他给主页
+            if (!itemId) {
+                return [
+                    { name: 'KakoBuy', url: `https://item2.kakobuy.com/item/details?url=${encodedUrl}&affcode=${affcode}` },
+                    { name: 'Litbuy', url: `https://litbuy.com/?inviteCode=JINWOO` },
+                    { name: 'Usfans', url: `https://usfans.com/?ref=9SGVFY` },
+                    { name: 'Oopbuy', url: `https://oopbuy.com/` }
+                ];
+            }
+
+            // 4. 精准生成四个平台的跳转链接
             return [
                 { name: 'KakoBuy', url: `https://item2.kakobuy.com/item/details?url=${encodedUrl}&affcode=${affcode}` },
-                { name: 'Litbuy', url: `https://litbuy.com/product/weidian/${itemId || '0'}?inviteCode=JINWOO` },
-                { name: 'Usfans', url: `https://usfans.com/product/3/${itemId || '0'}?ref=9SGVFY` },
-                { name: 'Oopbuy', url: `https://oopbuy.com/product/weidian/${itemId || '0'}?originKeywordUrl=${encodedUrl}` }
+                { name: 'Litbuy', url: `https://litbuy.com/product/weidian/${itemId}?inviteCode=JINWOO` },
+                { name: 'Usfans', url: `https://usfans.com/product/3/${itemId}?ref=9SGVFY` },
+                { name: 'Oopbuy', url: `https://oopbuy.com/product/weidian/${itemId}?originKeywordUrl=${encodedUrl}` }
             ];
         }
 
@@ -803,12 +871,12 @@
             if (filtered.length === 0) {
                 grid.innerHTML = `<div class="no-result">${translations[currentLang].noResult}</div>`;
                 
-                // 记录未搜到的词
+                // 记录未搜到的词并更新前端热搜标签
                 if (currentKeyword.trim() !== '') {
                     const kw = currentKeyword.trim().toLowerCase();
                     searchHistory[kw] = (searchHistory[kw] || 0) + 1;
                     localStorage.setItem('kako_search_history', JSON.stringify(searchHistory));
-                    console.log(`[Search Record] 记录未找到的词: "${kw}"。在控制台输入 getTopSearches() 查看前5名。`);
+                    renderTopSearches(); // 实时更新前端展示
                 }
                 return;
             }
@@ -926,6 +994,7 @@
         // 启动
         updateCouponDisplay();
         changeLanguage('en');
+        renderTopSearches(); // 页面加载时渲染已保存的热搜词
         loadProducts();
     </script>
 
