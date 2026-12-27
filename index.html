@@ -14,6 +14,10 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             background: #ffffff;
@@ -43,7 +47,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 16px 40px;
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.88);
             backdrop-filter: saturate(180%) blur(14px);
             -webkit-backdrop-filter: saturate(180%) blur(14px);
             border-bottom: 1px solid #eaeaea;
@@ -62,6 +66,7 @@
             color: #000000;
             letter-spacing: 0.2em;
             text-transform: uppercase;
+            white-space: nowrap;
         }
 
         .logo span {
@@ -75,6 +80,7 @@
             align-items: center;
             gap: 8px;
             color: #666;
+            white-space: nowrap;
         }
 
         .online-badge .dot {
@@ -114,6 +120,7 @@
             border-radius: 40px;
             font-size: 0.8rem;
             transition: all 0.3s ease;
+            white-space: nowrap;
         }
 
         .btn-guide:hover {
@@ -146,6 +153,7 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
+            gap: 20px;
         }
 
         .banner-left {
@@ -172,6 +180,7 @@
 
         .banner-codes {
             display: flex;
+            flex-wrap: wrap;
             gap: 16px;
         }
 
@@ -221,7 +230,7 @@
 
         /* ===== 热搜词标签 ===== */
         .top-searches {
-            display: none; /* 默认隐藏，有数据时显示 */
+            display: none;
             align-items: center;
             flex-wrap: wrap;
             gap: 12px;
@@ -250,11 +259,13 @@
             gap: 16px;
             padding: 16px 0;
             margin-bottom: 24px;
+            flex-wrap: wrap;
         }
 
         .filter-group {
             display: flex;
             align-items: center;
+            flex-wrap: wrap;
             gap: 12px;
         }
 
@@ -264,7 +275,7 @@
         }
 
         .filter-group input[type="number"] {
-            width: 80px;
+            width: 90px;
             padding: 8px 12px;
             border-radius: 4px;
             border: 1px solid #ddd;
@@ -322,6 +333,7 @@
             transition: color 0.3s;
             border-bottom: 1px solid transparent;
             margin-bottom: -1px;
+            white-space: nowrap;
         }
 
         .category-btn:hover { color: #111; }
@@ -338,6 +350,7 @@
             display: flex;
             flex-direction: column;
             cursor: pointer;
+            min-width: 0;
         }
 
         .product-image-wrapper {
@@ -365,6 +378,7 @@
             margin-bottom: 8px;
             line-height: 1.4;
             color: #111;
+            word-break: break-word;
         }
 
         .product-price {
@@ -383,11 +397,112 @@
             font-weight: 500;
             transition: all 0.3s ease;
             color: #111;
+            margin-top: auto;
         }
 
         .product-card:hover .product-link-btn {
             background: #111;
             color: #fff;
+        }
+
+        /* ===== 分页控件 ===== */
+        .pagination {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 56px;
+            padding-bottom: 20px;
+        }
+
+        .pagination.show {
+            display: flex;
+        }
+
+        .page-btn {
+            min-width: 38px;
+            height: 38px;
+            padding: 0 12px;
+            border: 1px solid #ddd;
+            background: #fff;
+            color: #111;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: inherit;
+        }
+
+        .page-btn:hover:not(:disabled):not(.active) {
+            border-color: #111;
+        }
+
+        .page-btn.active {
+            background: #111;
+            color: #fff;
+            border-color: #111;
+            cursor: default;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .page-ellipsis {
+            min-width: 28px;
+            text-align: center;
+            color: #999;
+            user-select: none;
+        }
+
+        .page-info {
+            width: 100%;
+            text-align: center;
+            font-size: 0.78rem;
+            color: #999;
+            margin-top: 6px;
+        }
+
+        /* ===== 回到顶部按钮 ===== */
+        .back-to-top {
+            position: fixed;
+            right: 24px;
+            bottom: 190px; /* 桌面端避开右下角注册卡片 */
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid #e5e5e5;
+            background: #fff;
+            color: #111;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            z-index: 950;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s, background 0.2s, color 0.2s;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: #111;
+            color: #fff;
+            border-color: #111;
         }
 
         /* ===== 弹窗 (通用) ===== */
@@ -406,6 +521,7 @@
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.3s ease;
+            padding: 16px;
         }
 
         .modal-overlay.active {
@@ -419,7 +535,7 @@
             border-radius: 8px;
             padding: 40px;
             max-width: 440px;
-            width: 90%;
+            width: 100%;
             text-align: center;
             box-shadow: 0 20px 40px rgba(0,0,0,0.05);
             position: relative;
@@ -552,16 +668,122 @@
             font-size: 1rem;
         }
 
+        /* ===== 移动端适配 ===== */
         @media (max-width: 768px) {
-            .top-nav { padding: 16px 20px; flex-direction: column; gap: 12px; }
-            body { padding-top: 130px; }
-            .banner { flex-direction: column; align-items: flex-start; gap: 20px; padding: 24px; }
-            .product-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-            .register-float-card { display: none; } /* 手机端隐藏悬浮窗避免遮挡 */
+            body {
+                padding: 16px;
+                padding-top: 138px;
+            }
+            .top-nav {
+                padding: 12px 16px;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .nav-left {
+                width: 100%;
+                justify-content: space-between;
+                gap: 12px;
+            }
+            .logo {
+                font-size: 1.35rem;
+                letter-spacing: 0.14em;
+            }
+            .nav-right {
+                width: 100%;
+                justify-content: space-between;
+                gap: 12px;
+            }
+            .banner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+                padding: 24px;
+                margin-bottom: 28px;
+            }
+            .banner-codes {
+                width: 100%;
+                gap: 10px;
+            }
+            .code-badge {
+                flex: 1 1 auto;
+                justify-content: center;
+                font-size: 0.8rem;
+                padding: 8px 10px;
+            }
+            .search-box {
+                max-width: 100%;
+                font-size: 16px; /* 防止 iOS 输入框聚焦放大 */
+            }
+            .filter-section {
+                padding: 8px 0 16px;
+            }
+            .filter-group {
+                width: 100%;
+                gap: 8px;
+            }
+            .filter-group label {
+                width: 100%;
+            }
+            .filter-group input[type="number"] {
+                flex: 1 1 80px;
+                width: auto;
+                min-width: 72px;
+                font-size: 16px;
+            }
+            .category-nav {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                gap: 20px;
+                padding-bottom: 4px;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+            .category-nav::-webkit-scrollbar {
+                display: none;
+            }
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 24px 12px;
+            }
+            .product-image-wrapper {
+                margin-bottom: 10px;
+            }
+            .product-name {
+                font-size: 0.85rem;
+                margin-bottom: 6px;
+            }
+            .product-price {
+                font-size: 0.92rem;
+                margin-bottom: 10px;
+            }
+            .product-link-btn {
+                padding: 8px 10px;
+                font-size: 0.75rem;
+            }
+            .register-float-card {
+                display: none; /* 手机端隐藏悬浮窗避免遮挡 */
+            }
+            .back-to-top {
+                right: 16px;
+                bottom: 20px;
+                width: 42px;
+                height: 42px;
+            }
+            .modal-card {
+                padding: 28px 20px;
+            }
+            .page-btn {
+                min-width: 34px;
+                height: 34px;
+                padding: 0 10px;
+                font-size: 0.8rem;
+            }
         }
 
-        @media (max-width: 480px) {
-            .product-grid { grid-template-columns: 1fr; }
+        @media (max-width: 360px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -620,14 +842,13 @@
         <!-- ===== 搜索框 & 热搜词 ===== -->
         <div class="search-wrapper">
             <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search product names..." />
-            <!-- 动态注入热搜词标签 -->
             <div class="top-searches" id="topSearchesContainer"></div>
         </div>
 
-        <!-- ===== 价格筛选区域 ===== -->
+        <!-- ===== 价格筛选区域（美元展示价） ===== -->
         <div class="filter-section">
             <div class="filter-group">
-                <label for="minPrice" data-i18n="priceRange">Price Range</label>
+                <label for="minPrice" data-i18n="priceRange">Price Range ($)</label>
                 <input type="number" id="minPrice" placeholder="Min" min="0" step="0.01" />
                 <span style="color:#999">—</span>
                 <input type="number" id="maxPrice" placeholder="Max" min="0" step="0.01" />
@@ -653,7 +874,15 @@
         <div class="product-grid" id="productGrid">
             <div class="loading-message" data-i18n="loading">⏳ Loading products...</div>
         </div>
+
+        <!-- ===== 分页控件 ===== -->
+        <div class="pagination" id="pagination"></div>
     </div>
+
+    <!-- ===== 回到顶部按钮 ===== -->
+    <button id="backToTopBtn" class="back-to-top" title="Back to top" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
 
     <!-- ===== 代理选择弹窗 ===== -->
     <div class="modal-overlay" id="agentModal">
@@ -661,9 +890,7 @@
             <button class="close-btn" id="closeAgentModalBtn"><i class="fas fa-times"></i></button>
             <div class="modal-title" data-i18n="chooseAgent">Select Agent to Buy</div>
             <div class="modal-subtitle" data-i18n="agentSubtitle">Choose your preferred purchasing platform</div>
-            <div class="agent-list" id="agentList">
-                <!-- 动态注入按钮 -->
-            </div>
+            <div class="agent-list" id="agentList"></div>
         </div>
     </div>
 
@@ -683,28 +910,30 @@
             en: {
                 online: "Online", buyingGuide: "Buying Guide", bannerTitle1: "Register to get", bannerTitle2: "Coupons",
                 bannerSub: "New user exclusive · Limited time · Sitewide", searchPlaceholder: "🔍 Search product names...",
-                priceRange: "Price Range", btnFilter: "Filter", btnReset: "Reset", catAll: "ALL", catShoes: "SHOES",
+                priceRange: "Price Range ($)", btnFilter: "Filter", btnReset: "Reset", catAll: "ALL", catShoes: "SHOES",
                 catShorts: "SHORTS", catPants: "PANTS", catShirts: "SHIRTS", catHoodies: "HOODIES",
                 catAccessories: "ACCESSORIES", catJackets: "JACKETS", catOther: "OTHER", loading: "⏳ Loading products...",
                 noResult: "😕 No matching products found", errorLoad: "❌ Load failed, please check network",
                 buyBtn: "Buy Now", chooseAgent: "Select Agent to Buy", agentSubtitle: "Choose your preferred purchasing platform",
                 alertGuide: "📖 Buying Guide link pending configuration.", alertTiktok: "📱 TikTok link pending configuration.",
-                topSearches: "Top Searches:"
+                topSearches: "Top Searches:", prevPage: "Prev", nextPage: "Next",
+                pageInfo: "Page {page} of {total} · {count} items"
             },
             zh: {
                 online: "在线", buyingGuide: "购买指南", bannerTitle1: "注册立享", bannerTitle2: "优惠券",
                 bannerSub: "新用户专享 · 限时福利 · 全站通用", searchPlaceholder: "🔍 搜索商品名称...",
-                priceRange: "价格范围", btnFilter: "筛选", btnReset: "重置", catAll: "全部", catShoes: "鞋子",
+                priceRange: "价格范围 ($)", btnFilter: "筛选", btnReset: "重置", catAll: "全部", catShoes: "鞋子",
                 catShorts: "短裤", catPants: "长裤", catShirts: "衬衫", catHoodies: "卫衣",
                 catAccessories: "配饰", catJackets: "夹克", catOther: "其他", loading: "⏳ 加载商品中...",
                 noResult: "😕 没有找到匹配的商品", errorLoad: "❌ 加载失败，请检查网络",
                 buyBtn: "立即购买", chooseAgent: "选择购买平台", agentSubtitle: "请选择您偏好的代购平台进行购买",
                 alertGuide: "📖 购买指南链接待配置。", alertTiktok: "📱 TikTok 链接待配置。",
-                topSearches: "大家都在搜："
+                topSearches: "大家都在搜：", prevPage: "上一页", nextPage: "下一页",
+                pageInfo: "第 {page} / {total} 页 · 共 {count} 件商品"
             }
         };
 
-        let currentLang = 'en'; 
+        let currentLang = 'en';
 
         function changeLanguage(lang) {
             currentLang = lang;
@@ -718,10 +947,8 @@
             if (searchInput && translations[lang]) searchInput.placeholder = translations[lang].searchPlaceholder;
             document.getElementById('minPrice').placeholder = lang === 'zh' ? '最低' : 'Min';
             document.getElementById('maxPrice').placeholder = lang === 'zh' ? '最高' : 'Max';
-            
-            // 重新渲染热搜词（更新前缀文字）
+
             renderTopSearches();
-            
             if (!isLoading) renderProducts();
         }
 
@@ -730,36 +957,136 @@
         });
 
         // ============================================================
-        // 2. 博主配置映射 & Ref 获取
+        // 2. 多博主 / 子域名配置
         // ============================================================
+        // 说明：
+        // - 根据访问域名自动匹配（如 blogger1.dgfinds.dev），也支持 ?ref=blogger1 覆盖。
+        // - 新增博主时，复制下面任意一块配置，把 key 改成子域名（或子域名前缀），填入对应 affcode / 优惠券 / 邀请码即可。
+        // - 未来如果不想改主代码，可以把 BLOGGER_CONFIG_API 指向一个 SheetBest 接口（返回 JSON 数组或对象），
+        //   默认留空，完全使用本地配置，最稳定。
+        const BLOGGER_CONFIG_API = ''; // 可选，例如 'https://api.sheetbest.com/sheets/xxxx'
+
         const BLOGGER_CONFIG = {
-            'default': { affcode: '4y5ft', coupon1: 'PICKLE', coupon2: 'PICKLE20', discount1: '$15 off', discount2: '20% off' }
+            // 默认兜底配置
+            'default': {
+                affcode: '4y5ft',
+                coupon1: 'PICKLE',
+                coupon2: 'PICKLE20',
+                discount1: '$15 off',
+                discount2: '20% off',
+                litbuyCode: 'JINWOO',
+                usfansCode: '9SGVFY'
+            },
+
+            // 示例：blogger1.dgfinds.dev 对应配置
+            // 把下面 affcode、coupon1、coupon2、discount1、discount2 改成博主1的真实信息
+            'blogger1': {
+                affcode: '4y5ft',
+                coupon1: 'PICKLE',
+                coupon2: 'PICKLE20',
+                discount1: '$15 off',
+                discount2: '20% off',
+                litbuyCode: 'JINWOO',
+                usfansCode: '9SGVFY'
+            },
+
+            // 示例：blogger2.dgfinds.dev 对应配置
+            'blogger2': {
+                affcode: '4y5ft',
+                coupon1: 'PICKLE',
+                coupon2: 'PICKLE20',
+                discount1: '$15 off',
+                discount2: '20% off',
+                litbuyCode: 'JINWOO',
+                usfansCode: '9SGVFY'
+            }
         };
 
-        function getRefParam() {
-            const url = new URL(window.location.href);
-            return url.searchParams.get('ref') || 'default';
+        function resolveBloggerConfig() {
+            const params = new URLSearchParams(window.location.search);
+            const ref = (params.get('ref') || '').trim().toLowerCase();
+            const host = window.location.hostname.toLowerCase();
+
+            let matched = null;
+
+            // 1) 优先 ?ref=
+            if (ref && BLOGGER_CONFIG[ref]) {
+                matched = BLOGGER_CONFIG[ref];
+            }
+
+            // 2) 再按完整域名匹配
+            if (!matched && BLOGGER_CONFIG[host]) {
+                matched = BLOGGER_CONFIG[host];
+            }
+
+            // 3) 再按子域名前缀匹配，例如 blogger1.dgfinds.dev -> blogger1
+            if (!matched) {
+                const sub = host.split('.')[0];
+                if (sub && BLOGGER_CONFIG[sub]) {
+                    matched = BLOGGER_CONFIG[sub];
+                }
+            }
+
+            return {
+                ...BLOGGER_CONFIG['default'],
+                ...(matched || {})
+            };
         }
 
-        const currentRef = getRefParam();
-        const config = BLOGGER_CONFIG[currentRef] || BLOGGER_CONFIG['default'];
+        let config = resolveBloggerConfig();
         const affcode = config.affcode;
+
+        // 可选：远程加载博主配置（默认关闭，保证稳定）
+        async function tryLoadRemoteBloggerConfig() {
+            if (!BLOGGER_CONFIG_API) return;
+            try {
+                const res = await fetch(BLOGGER_CONFIG_API);
+                if (!res.ok) return;
+                const remote = await res.json();
+                // 支持 [{domain, affcode, coupon1...}] 或对象形式
+                const list = Array.isArray(remote) ? remote : Object.values(remote);
+                const host = window.location.hostname.toLowerCase();
+                const params = new URLSearchParams(window.location.search);
+                const ref = (params.get('ref') || '').trim().toLowerCase();
+                const sub = host.split('.')[0];
+
+                const hit = list.find(item => {
+                    if (!item) return false;
+                    const d = String(item.domain || item.host || item.id || '').toLowerCase();
+                    return d && (d === host || d === sub || d === ref);
+                });
+
+                if (hit) {
+                    config = { ...BLOGGER_CONFIG['default'], ...hit };
+                    updateCouponDisplay();
+                    if (!isLoading) renderProducts();
+                }
+            } catch (e) {
+                // 静默失败，继续使用本地配置
+            }
+        }
 
         function updateCouponDisplay() {
             document.getElementById('bannerCoupon1').textContent = config.coupon1;
             document.getElementById('bannerCoupon2').textContent = config.coupon2;
             document.getElementById('bannerDiscount1').textContent = config.discount1;
             document.getElementById('bannerDiscount2').textContent = config.discount2;
-            
+
+            // 更新复制按钮的 data-copy
+            const copyBtns = document.querySelectorAll('.copy-btn');
+            if (copyBtns[0]) copyBtns[0].dataset.copy = config.coupon1;
+            if (copyBtns[1]) copyBtns[1].dataset.copy = config.coupon2;
+
             // 右下角小卡片的链接替换
-            document.getElementById('floatRegisterBtn').href = `https://ikako.vip/r/${affcode}`;
+            document.getElementById('floatRegisterBtn').href = `https://ikako.vip/r/${config.affcode}`;
         }
 
         // ============================================================
-        // 3. 商品数据加载与渲染
+        // 3. 商品数据加载、规范化、分页与渲染
         // ============================================================
         const API_URL = 'https://api.sheetbest.com/sheets/c82bb7a0-7a41-4e0f-887a-b263eed4660c';
         const grid = document.getElementById('productGrid');
+        const paginationEl = document.getElementById('pagination');
         const searchInput = document.getElementById('searchInput');
         const categoryBtns = document.querySelectorAll('.category-btn');
         const minPriceInput = document.getElementById('minPrice');
@@ -775,81 +1102,116 @@
         let priceMin = null;
         let priceMax = null;
 
+        // 分页状态
+        const PAGE_SIZE = 24;
+        let currentPage = 1;
+
         // --- 搜索记录功能 ---
         let searchHistory = JSON.parse(localStorage.getItem('kako_search_history') || '{}');
-        
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         function renderTopSearches() {
             const sorted = Object.entries(searchHistory).sort((a, b) => b[1] - a[1]).slice(0, 5);
-            
+
             if (sorted.length === 0) {
                 topSearchesContainer.style.display = 'none';
                 return;
             }
-            
-            const tagsHTML = sorted.map(item => 
-                `<span class="search-tag" onclick="triggerSearch('${item[0]}')">${item[0]}</span>`
+
+            const tagsHTML = sorted.map(item =>
+                `<span class="search-tag" onclick="triggerSearch('${escapeHtml(item[0])}')">${escapeHtml(item[0])}</span>`
             ).join('');
-            
+
             const label = translations[currentLang].topSearches || "Top Searches:";
             topSearchesContainer.style.display = 'flex';
             topSearchesContainer.innerHTML = `<span style="margin-right: 4px;">${label}</span> ${tagsHTML}`;
         }
 
-        // 点击热搜标签触发搜索
         window.triggerSearch = function(keyword) {
             searchInput.value = keyword;
             currentKeyword = keyword;
+            currentPage = 1;
             if (!isLoading) renderProducts();
+        };
+
+        // 规范化单条商品数据
+        function normalizeProduct(raw) {
+            const displayName = String(raw.display_name || raw.name || '').trim();
+            const rawName = String(raw.name || '').trim();
+
+            // 优先 display_price；没有则用 price / 6.16 自动兜底
+            let displayPrice = parseFloat(raw.display_price);
+            if (isNaN(displayPrice) || displayPrice <= 0) {
+                const cny = parseFloat(raw.price);
+                displayPrice = !isNaN(cny) ? cny / 6.16 : 0;
+            }
+
+            const category = String(raw.category || 'other').trim().toLowerCase() || 'other';
+            const link = String(raw.link || '').trim();
+            const image = String(raw.image || '').trim();
+
+            return {
+                displayName,
+                rawName,
+                displayPrice,
+                category,
+                link,
+                image,
+                searchText: `${displayName} ${rawName}`.toLowerCase()
+            };
         }
 
-        // --- 提取链接并生成多代理链接 (纯净增强版) ---
+        // --- 提取链接并生成多代理链接 ---
         function generateAgentLinks(originalUrl) {
             let itemId = '';
-            
-            // 1. 尝试使用 URL 对象提取 (最准)
+
             try {
                 const urlObj = new URL(originalUrl);
                 itemId = urlObj.searchParams.get('itemID') || urlObj.searchParams.get('id');
             } catch (e) {
-                // 2. 兜底正则匹配
                 const match = originalUrl.match(/itemID(?:=|%3D)(\d+)/i) || originalUrl.match(/id(?:=|%3D)(\d+)/i);
                 if (match) itemId = match[1];
             }
 
             const encodedUrl = encodeURIComponent(originalUrl);
 
-            // 3. 容错机制：如果找不到 ID，只给 KakoBuy 传原链接，其他给主页
             if (!itemId) {
                 return [
-                    { name: 'KakoBuy', url: `https://item2.kakobuy.com/item/details?url=${encodedUrl}&affcode=${affcode}` },
-                    { name: 'Litbuy', url: `https://litbuy.com/?inviteCode=JINWOO` },
-                    { name: 'Usfans', url: `https://usfans.com/?ref=9SGVFY` },
+                    { name: 'KakoBuy', url: `https://item2.kakobuy.com/item/details?url=${encodedUrl}&affcode=${config.affcode}` },
+                    { name: 'Litbuy', url: `https://litbuy.com/?inviteCode=${config.litbuyCode}` },
+                    { name: 'Usfans', url: `https://usfans.com/?ref=${config.usfansCode}` },
                     { name: 'Oopbuy', url: `https://oopbuy.com/` }
                 ];
             }
 
-            // 4. 精准生成四个平台的跳转链接
             return [
-                { name: 'KakoBuy', url: `https://item2.kakobuy.com/item/details?url=${encodedUrl}&affcode=${affcode}` },
-                { name: 'Litbuy', url: `https://litbuy.com/product/weidian/${itemId}?inviteCode=JINWOO` },
-                { name: 'Usfans', url: `https://usfans.com/product/3/${itemId}?ref=9SGVFY` },
+                { name: 'KakoBuy', url: `https://item2.kakobuy.com/item/details?url=${encodedUrl}&affcode=${config.affcode}` },
+                { name: 'Litbuy', url: `https://litbuy.com/product/weidian/${itemId}?inviteCode=${config.litbuyCode}` },
+                { name: 'Usfans', url: `https://usfans.com/product/3/${itemId}?ref=${config.usfansCode}` },
                 { name: 'Oopbuy', url: `https://oopbuy.com/product/weidian/${itemId}?originKeywordUrl=${encodedUrl}` }
             ];
         }
 
-        function openAgentModal(originalUrl) {
+        window.openAgentModal = function(originalUrl) {
             const agents = generateAgentLinks(originalUrl);
             const agentList = document.getElementById('agentList');
             agentList.innerHTML = agents.map(agent => `
-                <a href="${agent.url}" target="_blank" class="agent-btn">
-                    <span>${agent.name}</span>
+                <a href="${escapeHtml(agent.url)}" target="_blank" class="agent-btn">
+                    <span>${escapeHtml(agent.name)}</span>
                     <i class="fas fa-arrow-right arrow"></i>
                 </a>
             `).join('');
             document.getElementById('agentModal').classList.add('active');
-        }
+        };
 
-        // 关闭弹窗
         document.getElementById('closeAgentModalBtn').addEventListener('click', () => {
             document.getElementById('agentModal').classList.remove('active');
         });
@@ -857,46 +1219,146 @@
             if (e.target === this) this.classList.remove('active');
         });
 
-        function renderProducts() {
-            const filtered = allProducts.filter(product => {
+        // 过滤当前全部商品
+        function getFilteredProducts() {
+            const kw = currentKeyword.trim().toLowerCase();
+
+            return allProducts.filter(product => {
                 const categoryMatch = currentCategory === 'all' || product.category === currentCategory;
-                const keywordMatch = product.name.toLowerCase().includes(currentKeyword.toLowerCase());
-                const price = parseFloat(product.price);
+                const keywordMatch = !kw || product.searchText.includes(kw);
+
                 let priceMatch = true;
-                if (priceMin !== null && price < priceMin) priceMatch = false;
-                if (priceMax !== null && price > priceMax) priceMatch = false;
+                if (priceMin !== null && product.displayPrice < priceMin) priceMatch = false;
+                if (priceMax !== null && product.displayPrice > priceMax) priceMatch = false;
+
                 return categoryMatch && keywordMatch && priceMatch;
             });
+        }
+
+        // 生成页码数组（带省略号）
+        function buildPageItems(totalPages, page) {
+            const items = [];
+            const delta = 2;
+
+            if (totalPages <= 7) {
+                for (let i = 1; i <= totalPages; i++) items.push(i);
+                return items;
+            }
+
+            items.push(1);
+
+            const left = Math.max(2, page - delta);
+            const right = Math.min(totalPages - 1, page + delta);
+
+            if (left > 2) items.push('...');
+
+            for (let i = left; i <= right; i++) items.push(i);
+
+            if (right < totalPages - 1) items.push('...');
+
+            items.push(totalPages);
+            return items;
+        }
+
+        // 渲染分页控件
+        function renderPagination(totalPages, totalCount) {
+            if (totalPages <= 1) {
+                paginationEl.classList.remove('show');
+                paginationEl.innerHTML = '';
+                return;
+            }
+
+            const t = translations[currentLang] || translations.en;
+            const pageItems = buildPageItems(totalPages, currentPage);
+
+            const prevDisabled = currentPage <= 1 ? 'disabled' : '';
+            const nextDisabled = currentPage >= totalPages ? 'disabled' : '';
+
+            const buttonsHTML = pageItems.map(item => {
+                if (item === '...') {
+                    return `<span class="page-ellipsis">...</span>`;
+                }
+                const active = item === currentPage ? 'active' : '';
+                return `<button type="button" class="page-btn ${active}" onclick="goToPage(${item})">${item}</button>`;
+            }).join('');
+
+            const info = (t.pageInfo || 'Page {page} of {total} · {count} items')
+                .replace('{page}', currentPage)
+                .replace('{total}', totalPages)
+                .replace('{count}', totalCount);
+
+            paginationEl.innerHTML = `
+                <button type="button" class="page-btn" onclick="goToPage(${currentPage - 1})" ${prevDisabled}>
+                    <i class="fas fa-chevron-left" style="margin-right:4px;"></i>${t.prevPage || 'Prev'}
+                </button>
+                ${buttonsHTML}
+                <button type="button" class="page-btn" onclick="goToPage(${currentPage + 1})" ${nextDisabled}>
+                    ${t.nextPage || 'Next'}<i class="fas fa-chevron-right" style="margin-left:4px;"></i>
+                </button>
+                <div class="page-info">${escapeHtml(info)}</div>
+            `;
+            paginationEl.classList.add('show');
+        }
+
+        window.goToPage = function(page) {
+            const filtered = getFilteredProducts();
+            const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+
+            if (page < 1 || page > totalPages || page === currentPage) return;
+
+            currentPage = page;
+            renderProducts();
+
+            // 翻页后平滑滚动回商品列表顶部（考虑固定导航栏高度）
+            const gridTop = grid.getBoundingClientRect().top + window.pageYOffset - 100;
+            window.scrollTo({ top: Math.max(gridTop, 0), behavior: 'smooth' });
+        };
+
+        function renderProducts() {
+            const filtered = getFilteredProducts();
 
             if (filtered.length === 0) {
                 grid.innerHTML = `<div class="no-result">${translations[currentLang].noResult}</div>`;
-                
-                // 记录未搜到的词并更新前端热搜标签
+                paginationEl.classList.remove('show');
+                paginationEl.innerHTML = '';
+
                 if (currentKeyword.trim() !== '') {
                     const kw = currentKeyword.trim().toLowerCase();
                     searchHistory[kw] = (searchHistory[kw] || 0) + 1;
                     localStorage.setItem('kako_search_history', JSON.stringify(searchHistory));
-                    renderTopSearches(); // 实时更新前端展示
+                    renderTopSearches();
                 }
                 return;
             }
 
+            const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+
+            if (currentPage > totalPages) currentPage = totalPages;
+            if (currentPage < 1) currentPage = 1;
+
+            const start = (currentPage - 1) * PAGE_SIZE;
+            const pageProducts = filtered.slice(start, start + PAGE_SIZE);
+
             const buyText = translations[currentLang].buyBtn || "Buy Now";
 
-            grid.innerHTML = filtered.map(p => {
-                // 将原始链接进行安全转义防止 XSS
-                const safeOriginalLink = (p.link || '').replace(/'/g, "\\'");
+            grid.innerHTML = pageProducts.map(p => {
+                const safeName = escapeHtml(p.displayName);
+                const safeImage = escapeHtml(p.image);
+                const safeLink = escapeHtml(p.link);
+
                 return `
-                    <div class="product-card" onclick="openAgentModal('${safeOriginalLink}')">
+                    <div class="product-card" onclick="openAgentModal(this.dataset.link)" data-link="${safeLink}">
                         <div class="product-image-wrapper">
-                            ${p.image ? `<img class="product-image" src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'" />` : ''}
+                            ${p.image ? `<img class="product-image" src="${safeImage}" alt="${safeName}" loading="lazy" decoding="async" onerror="this.style.display='none'" />` : ''}
                         </div>
-                        <div class="product-name">${p.name}</div>
-                        <div class="product-price">$${parseFloat(p.price).toFixed(2)}</div>
+                        <div class="product-name">${safeName}</div>
+                        <div class="product-price">$${p.displayPrice.toFixed(2)}</div>
                         <div class="product-link-btn">${buyText}</div>
                     </div>
                 `;
             }).join('');
+
+            renderPagination(totalPages, filtered.length);
         }
 
         async function loadProducts() {
@@ -904,14 +1366,23 @@
                 const response = await fetch(API_URL);
                 if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
                 const data = await response.json();
+
                 if (!Array.isArray(data) || data.length === 0) {
                     grid.innerHTML = `<div class="no-result">${translations[currentLang].noResult}</div>`;
                     isLoading = false;
                     return;
                 }
-                // 数组反转，让最新添加的（一般在表格底部）排在最前面
-                allProducts = data.reverse();
+
+                // 规范化并过滤空行
+                allProducts = data
+                    .map(normalizeProduct)
+                    .filter(p => p.displayName && p.link);
+
+                // 反转，让表格底部最新添加的商品排在最前面
+                allProducts.reverse();
+
                 isLoading = false;
+                currentPage = 1;
                 renderProducts();
             } catch (error) {
                 grid.innerHTML = `<div class="error-message">${translations[currentLang].errorLoad}</div>`;
@@ -919,19 +1390,25 @@
             }
         }
 
-        // 事件绑定
+        // ===== 事件绑定 =====
         categoryBtns.forEach(btn => {
             btn.addEventListener('click', function() {
                 categoryBtns.forEach(b => b.classList.remove('active'));
                 this.classList.add('active');
                 currentCategory = this.dataset.category;
+                currentPage = 1; // 切换分类重置到第一页
                 if (!isLoading) renderProducts();
             });
         });
 
+        let searchTimer = null;
         searchInput.addEventListener('input', function() {
-            currentKeyword = this.value.trim();
-            if (!isLoading) renderProducts();
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => {
+                currentKeyword = this.value.trim();
+                currentPage = 1; // 搜索重置到第一页
+                if (!isLoading) renderProducts();
+            }, 120);
         });
 
         applyPriceBtn.addEventListener('click', function() {
@@ -939,6 +1416,7 @@
             const maxVal = parseFloat(maxPriceInput.value);
             priceMin = (!isNaN(minVal) && minVal >= 0) ? minVal : null;
             priceMax = (!isNaN(maxVal) && maxVal >= 0) ? maxVal : null;
+            currentPage = 1; // 筛选重置到第一页
             if (!isLoading) renderProducts();
         });
 
@@ -947,6 +1425,7 @@
             maxPriceInput.value = '';
             priceMin = null;
             priceMax = null;
+            currentPage = 1;
             if (!isLoading) renderProducts();
         });
 
@@ -991,11 +1470,27 @@
         updateOnlineCount();
         setInterval(updateOnlineCount, 30000);
 
-        // 启动
+        // ===== 回到顶部按钮 =====
+        const backToTopBtn = document.getElementById('backToTopBtn');
+        function handleScroll() {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        }
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        handleScroll();
+
+        // ===== 启动 =====
         updateCouponDisplay();
         changeLanguage('en');
-        renderTopSearches(); // 页面加载时渲染已保存的热搜词
+        renderTopSearches();
         loadProducts();
+        tryLoadRemoteBloggerConfig();
     </script>
 
 </body>
