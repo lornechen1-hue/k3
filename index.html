@@ -957,41 +957,38 @@
         });
 
         // ============================================================
-        // 2. 多博主 / 子域名配置
+        // 2. 多博主 / 子域名自动识别配置
         // ============================================================
         // 说明：
-        // - 根据访问域名自动匹配（如 blogger1.dgfinds.dev），也支持 ?ref=blogger1 覆盖。
-        // - 新增博主时，复制下面任意一块配置，把 key 改成子域名（或子域名前缀），填入对应 affcode / 优惠券 / 邀请码即可。
-        // - 未来如果不想改主代码，可以把 BLOGGER_CONFIG_API 指向一个 SheetBest 接口（返回 JSON 数组或对象），
-        //   默认留空，完全使用本地配置，最稳定。
-        const BLOGGER_CONFIG_API = ''; // 可选，例如 'https://api.sheetbest.com/sheets/xxxx'
+        // 1) Cloudflare 新加任意子域名（如 blogger3、blogger4 或任意名字）后，
+        //    前端会自动读取 hostname 子域名前缀；
+        //    如果 BLOGGER_CONFIG 里没有单独配置，会自动使用 default 默认配置，无需改代码。
+        // 2) 以后要给某个子域名改专属 affcode / 优惠券，有两种方式：
+        //    A. 在 BLOGGER_CONFIG 里增加一行 'blogger3': {...}
+        //    B. 以后启用 BLOGGER_CONFIG_API，把博主配置放到 SheetBest / JSON，改表格即可。
+        const DEFAULT_BLOGGER_CONFIG = {
+            affcode: '4y5ft',
+            coupon1: 'PICKLE',
+            coupon2: 'PICKLE20',
+            discount1: '$15 off',
+            discount2: '20% off',
+            litbuyCode: 'JINWOO',
+            usfansCode: '9SGVFY'
+        };
+
+        // 现在先留空，完全使用本地配置，最稳定；以后想用 API 再填 SheetBest 地址即可
+        const BLOGGER_CONFIG_API = '';
 
         const BLOGGER_CONFIG = {
-            // 默认兜底配置
-            'default': {
-                affcode: '4y5ft',
-                coupon1: 'PICKLE',
-                coupon2: 'PICKLE20',
-                discount1: '$15 off',
-                discount2: '20% off',
-                litbuyCode: 'JINWOO',
-                usfansCode: '9SGVFY'
-            },
+            'default': { ...DEFAULT_BLOGGER_CONFIG },
 
-            // 示例：blogger1.dgfinds.dev 对应配置
-            // 把下面 affcode、coupon1、coupon2、discount1、discount2 改成博主1的真实信息
             'blogger1': {
-                affcode: '4y5ft',
-                coupon1: 'PICKLE',
-                coupon2: 'PICKLE20',
-                discount1: '$15 off',
-                discount2: '20% off',
-                litbuyCode: 'JINWOO',
-                usfansCode: '9SGVFY'
+                ...DEFAULT_BLOGGER_CONFIG
+                // 如需改 blogger1 专属值，直接覆盖即可
             },
 
-            // 示例：blogger2.dgfinds.dev 对应配置
             'blogger2': {
+                ...DEFAULT_BLOGGER_CONFIG,
                 affcode: 'Jimmyr3ps',
                 coupon1: '215',
                 coupon2: '220',
@@ -1000,36 +997,64 @@
                 litbuyCode: 'JINWOO',
                 usfansCode: '9SGVFY'
             }
+
+            // 以后需要给 blogger3 / blogger4 专属配置时再取消注释：
+            // 'blogger3': {
+            //     ...DEFAULT_BLOGGER_CONFIG,
+            //     affcode: 'xxx',
+            //     coupon1: 'xxx',
+            //     coupon2: 'xxx'
+            // },
+            // 'blogger4': {
+            //     ...DEFAULT_BLOGGER_CONFIG,
+            //     affcode: 'xxx',
+            //     coupon1: 'xxx',
+            //     coupon2: 'xxx'
+            // }
         };
+
+        // 从 hostname 提取子域名前缀
+        function getSubdomainPrefix(hostname) {
+            const host = String(hostname || '').toLowerCase();
+            const parts = host.split('.');
+            if (parts.length < 3) return '';
+            const sub = parts[0];
+            if (sub === 'www') return '';
+            return sub;
+        }
 
         function resolveBloggerConfig() {
             const params = new URLSearchParams(window.location.search);
             const ref = (params.get('ref') || '').trim().toLowerCase();
             const host = window.location.hostname.toLowerCase();
+            const sub = getSubdomainPrefix(host);
 
-            let matched = null;
+            let matchedKey = null;
 
-            // 1) 优先 ?ref=
+            // 1) ?ref=bloggerX 优先
             if (ref && BLOGGER_CONFIG[ref]) {
-                matched = BLOGGER_CONFIG[ref];
+                matchedKey = ref;
             }
 
-            // 2) 再按完整域名匹配
-            if (!matched && BLOGGER_CONFIG[host]) {
-                matched = BLOGGER_CONFIG[host];
+            // 2) 完整域名匹配
+            if (!matchedKey && BLOGGER_CONFIG[host]) {
+                matchedKey = host;
             }
 
-            // 3) 再按子域名前缀匹配，例如 blogger1.dgfinds.dev -> blogger1
-            if (!matched) {
-                const sub = host.split('.')[0];
-                if (sub && BLOGGER_CONFIG[sub]) {
-                    matched = BLOGGER_CONFIG[sub];
-                }
+            // 3) 子域名前缀匹配，例如 blogger2.dgfinds.dev -> blogger2
+            if (!matchedKey && sub && BLOGGER_CONFIG[sub]) {
+                matchedKey = sub;
             }
+
+            const base = { ...DEFAULT_BLOGGER_CONFIG };
+            const specific = matchedKey ? (BLOGGER_CONFIG[matchedKey] || {}) : {};
 
             return {
-                ...BLOGGER_CONFIG['default'],
-                ...(matched || {})
+                ...base,
+                ...specific,
+                _matchedKey: matchedKey || 'default',
+                _subdomain: sub,
+                _isDefaultFallback: !matchedKey
             };
         }
 
@@ -1039,30 +1064,45 @@
         // 可选：远程加载博主配置（默认关闭，保证稳定）
         async function tryLoadRemoteBloggerConfig() {
             if (!BLOGGER_CONFIG_API) return;
+
             try {
                 const res = await fetch(BLOGGER_CONFIG_API);
                 if (!res.ok) return;
                 const remote = await res.json();
-                // 支持 [{domain, affcode, coupon1...}] 或对象形式
                 const list = Array.isArray(remote) ? remote : Object.values(remote);
+
                 const host = window.location.hostname.toLowerCase();
+                const sub = getSubdomainPrefix(host);
                 const params = new URLSearchParams(window.location.search);
                 const ref = (params.get('ref') || '').trim().toLowerCase();
-                const sub = host.split('.')[0];
 
                 const hit = list.find(item => {
                     if (!item) return false;
-                    const d = String(item.domain || item.host || item.id || '').toLowerCase();
-                    return d && (d === host || d === sub || d === ref);
+                    const keys = [
+                        item.domain,
+                        item.host,
+                        item.subdomain,
+                        item.sub,
+                        item.key,
+                        item.id
+                    ].filter(Boolean).map(v => String(v).trim().toLowerCase());
+
+                    return keys.some(k => k === host || (sub && k === sub) || (ref && k === ref));
                 });
 
                 if (hit) {
-                    config = { ...BLOGGER_CONFIG['default'], ...hit };
+                    config = {
+                        ...DEFAULT_BLOGGER_CONFIG,
+                        ...hit,
+                        _matchedKey: hit.subdomain || hit.domain || sub || 'remote',
+                        _subdomain: sub,
+                        _isDefaultFallback: false
+                    };
                     updateCouponDisplay();
                     if (!isLoading) renderProducts();
                 }
             } catch (e) {
-                // 静默失败，继续使用本地配置
+                console.warn('[BloggerConfig] remote load failed, using local/default config.', e);
             }
         }
 
@@ -1078,7 +1118,13 @@
             if (copyBtns[1]) copyBtns[1].dataset.copy = config.coupon2;
 
             // 右下角小卡片的链接替换
-            document.getElementById('floatRegisterBtn').href = `https://ikako.vip/r/${config.affcode}`;
+            const floatBtn = document.getElementById('floatRegisterBtn');
+            if (floatBtn) floatBtn.href = `https://ikako.vip/r/${config.affcode}`;
+
+            // 控制台调试信息：可确认当前子域名是否命中专属配置或回退 default
+            console.info(
+                `[BloggerConfig] host=${window.location.hostname}, sub=${config._subdomain}, matched=${config._matchedKey}, fallback=${config._isDefaultFallback}`
+            );
         }
 
         // ============================================================
