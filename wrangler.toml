@@ -1,0 +1,8 @@
+name = "k3"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "k3-db"
+database_id = "8bc35dae-0d4d-4dba-a65a-2df143e225e5"
