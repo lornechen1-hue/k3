@@ -9,266 +9,262 @@
 </head>
 <body>
 
-    <div class="app-shell">
+<div class="app-shell">
 
-        <!-- ===== 左侧暗黑控制台 ===== -->
-        <aside class="side-rail">
-            <div class="brand-row">
-                <div class="logo-wrap">
-                    <div class="logo">
-                        KAKO<span class="slash">/</span>BUY <span>Finds</span>
-                    </div>
-                    <div class="online-badge">
-                        <span class="dot"></span>
-                        <span data-i18n="online">Online</span> <span id="onlineCount">128</span>
-                    </div>
-                </div>
-                <div class="nav-top-actions">
-                    <select class="lang-select" id="langSelect">
-                        <option value="en">English</option>
-                        <option value="zh">中文</option>
-                        <option value="es">Español</option>
-                        <option value="fr">Français</option>
-                        <option value="de">Deutsch</option>
-                        <option value="ar">العربية</option>
-                        <option value="ru">Русский</option>
-                        <option value="pt">Português</option>
-                        <option value="ja">日本語</option>
-                        <option value="hi">हिन्दी</option>
-                    </select>
-                    <div class="social-links">
-                        <a href="https://discord.gg/9fmCXK4gXy" target="_blank" title="Discord"><i class="fab fa-discord"></i></a>
-                        <a href="#" target="_blank" title="TikTok" id="tiktokLink"><i class="fab fa-tiktok"></i></a>
-                    </div>
+    <aside class="side-rail">
+        <div class="brand-row">
+            <div class="logo-wrap">
+                <div class="logo">KAKO<span class="slash">/</span>BUY <span>Finds</span></div>
+                <div class="online-badge">
+                    <span class="dot"></span>
+                    <span data-i18n="online">Online</span> <span id="onlineCount">128</span>
                 </div>
             </div>
-
-            <div class="side-controls">
-                <div class="search-wrapper">
-                    <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search product names..." />
-                    <div class="top-searches" id="topSearchesContainer"></div>
+            <div class="nav-top-actions">
+                <select class="lang-select" id="langSelect">
+                    <option value="en">English</option>
+                    <option value="zh">中文</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                    <option value="ar">العربية</option>
+                    <option value="ru">Русский</option>
+                    <option value="pt">Português</option>
+                    <option value="ja">日本語</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+                <div class="social-links">
+                    <a href="https://discord.gg/9fmCXK4gXy" target="_blank" title="Discord"><i class="fab fa-discord"></i></a>
+                    <a href="#" target="_blank" title="TikTok" id="tiktokLink"><i class="fab fa-tiktok"></i></a>
                 </div>
-
-                <div class="filter-section">
-                    <div class="filter-group">
-                        <label for="minPrice" data-i18n="priceRange">Price Range ($)</label>
-                        <input type="number" id="minPrice" placeholder="Min" min="0" step="0.01" />
-                        <span style="color:#666">—</span>
-                        <input type="number" id="maxPrice" placeholder="Max" min="0" step="0.01" />
-                        <button class="btn-filter" id="applyPriceFilter" data-i18n="btnFilter">Filter</button>
-                        <button class="btn-reset" id="resetPriceFilter" data-i18n="btnReset">Reset</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="cat-label">Categories</div>
-            <nav class="category-nav" id="categoryNav">
-                <button class="category-btn active" data-category="all" data-i18n="catAll">ALL</button>
-                <button class="category-btn" data-category="shoes" data-i18n="catShoes">SHOES</button>
-                <button class="category-btn" data-category="boots" data-i18n="catBoots">BOOTS</button>
-                <button class="category-btn" data-category="shorts" data-i18n="catShorts">SHORTS</button>
-                <button class="category-btn" data-category="pants" data-i18n="catPants">PANTS</button>
-                <button class="category-btn" data-category="shirts" data-i18n="catShirts">SHIRTS</button>
-                <button class="category-btn" data-category="t-shirt" data-i18n="catTshirt">T-SHIRTS</button>
-                <button class="category-btn" data-category="long-sleeve-tee" data-i18n="catLongSleeve">LONG SLEEVE</button>
-                <button class="category-btn" data-category="sweater" data-i18n="catSweater">SWEATERS</button>
-                <button class="category-btn" data-category="hoodies" data-i18n="catHoodies">HOODIES</button>
-                <button class="category-btn" data-category="jackets" data-i18n="catJackets">JACKETS</button>
-                <button class="category-btn" data-category="down-jacket" data-i18n="catDownJacket">DOWN JACKETS</button>
-                <button class="category-btn" data-category="accessories" data-i18n="catAccessories">ACCESSORIES</button>
-                <button class="category-btn" data-category="backpack" data-i18n="catBackpack">BACKPACKS</button>
-                <button class="category-btn" data-category="hat" data-i18n="catHat">HATS</button>
-                <button class="category-btn" data-category="other" data-i18n="catOther">OTHER</button>
-            </nav>
-
-            <div class="banner">
-                <div class="banner-left">
-                    <div class="banner-title">
-                        <span data-i18n="bannerTitle1">Register to get</span>
-                        <span class="highlight">$450</span>
-                        <span data-i18n="bannerTitle2">Coupons</span>
-                    </div>
-                    <div class="banner-sub" data-i18n="bannerSub">New user exclusive · Limited time · Sitewide</div>
-                </div>
-                <div class="banner-codes">
-                    <span class="code-badge">
-                        <span>🎟️ <strong id="bannerCoupon1">PICKLE</strong> · <span id="bannerDiscount1">$15 off</span></span>
-                        <button class="copy-btn" data-copy="PICKLE" title="Copy code"><i class="far fa-copy"></i></button>
-                    </span>
-                    <span class="code-badge">
-                        <span>🎟️ <strong id="bannerCoupon2">PICKLE20</strong> · <span id="bannerDiscount2">20% off</span></span>
-                        <button class="copy-btn" data-copy="PICKLE20" title="Copy code"><i class="far fa-copy"></i></button>
-                    </span>
-                </div>
-            </div>
-        </aside>
-
-        <!-- ===== 右侧主展台 ===== -->
-        <main class="main-stage">
-            <div class="stage-topbar">
-                <div class="stage-heading">
-                    <span class="red-pill">QC</span>
-                    <span>KAKOBUY / FINDS CATALOG</span>
-                </div>
-                <div class="stage-actions">
-                    <button type="button" class="btn-sourcing" id="openSourcingBtn" data-i18n="sourcingBtn">Sourcing Request</button>
-                    <a href="#" class="btn-guide" id="guideBtn"><span data-i18n="buyingGuide">Buying Guide</span></a>
-                    <a href="#" target="_blank" class="btn-signup js-signup-link" data-i18n="signupNav">Sign Up</a>
-                </div>
-            </div>
-
-            <!-- STYLE EDIT 主子分区 + 排序栏 -->
-            <div class="style-edit-bar">
-                <div class="style-edit-tabs" id="styleEditTabs"></div>
-                <div class="sort-toolbar">
-                    <div class="sort-pills">
-                        <button type="button" class="sort-pill active" data-sort="default" onclick="setSortMode('default')" data-i18n="sortDefault">Default</button>
-                        <button type="button" class="sort-pill" data-sort="likes" onclick="setSortMode('likes')" data-i18n="sortLikes">Most Liked</button>
-                        <button type="button" class="sort-pill" data-sort="trending" onclick="setSortMode('trending')" data-i18n="sortTrending">Trending</button>
-                    </div>
-                    <div class="trending-strip" id="trendingStrip"></div>
-                </div>
-            </div>
-
-            <div class="product-grid" id="productGrid">
-                <div class="loading-message" data-i18n="loading">⏳ Loading products...</div>
-            </div>
-
-            <div class="pagination" id="pagination"></div>
-        </main>
-    </div>
-
-    <!-- 固定注册按钮 -->
-    <a href="#" target="_blank" class="fixed-signup-btn js-signup-link">
-        <i class="fas fa-gift"></i>
-        <span data-i18n="signupFixed">🎁 Sign Up Bonus</span>
-    </a>
-
-    <!-- 回到顶部 -->
-    <button id="backToTopBtn" class="back-to-top" title="Back to top" aria-label="Back to top">
-        <i class="fas fa-chevron-up"></i>
-    </button>
-
-    <!-- 注册弹窗（内联兜底关闭，防卡死） -->
-    <div class="modal-overlay active" id="signupPromptModal">
-        <div class="modal-card">
-            <button class="close-btn" id="closeSignupModalBtn" aria-label="Close"
-                onclick="document.getElementById('signupPromptModal').classList.remove('active')">
-                <i class="fas fa-times"></i>
-            </button>
-            <div class="modal-title" data-i18n="signupModalTitle">🎁 Register & Get $450 Coupons</div>
-            <div class="modal-subtitle" data-i18n="signupModalSub">New user exclusive bonus on KakoBuy. Register via our partner link to unlock coupons and shipping discounts.</div>
-            <div class="signup-modal-actions">
-                <a href="#" target="_blank" class="signup-primary-btn js-signup-link" id="signupPromptBtn" data-i18n="signupModalBtn">Sign Up on KakoBuy</a>
-                <button type="button" class="signup-decline-btn" id="signupDeclineBtn"
-                    onclick="document.getElementById('signupPromptModal').classList.remove('active')"
-                    data-i18n="signupModalDecline">No thanks, continue browsing</button>
             </div>
         </div>
-    </div>
 
-    <!-- 商品详情 & QC 弹窗 -->
-    <div class="modal-overlay" id="productDetailModal">
-        <div class="modal-card detail-modal-card">
-            <div class="detail-header">
-                <div class="detail-header-title">
-                    <i class="fas fa-camera"></i>
-                    <span data-i18n="detailModalTitle">Product Details & QC Photos</span>
-                </div>
-                <button class="close-btn" id="closeDetailModalBtn"
-                    onclick="document.getElementById('productDetailModal').classList.remove('active')">
-                    <i class="fas fa-times"></i>
-                </button>
+        <div class="side-controls">
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search product names..." />
+                <div class="top-searches" id="topSearchesContainer"></div>
             </div>
-            <div class="detail-body" id="detailBody"></div>
-            <div class="detail-footer">
-                <div class="detail-footer-price">
-                    <span class="label" data-i18n="detailFooterPriceLabel">Product Price</span>
-                    <span class="val" id="detailFooterPrice">$0.00</span>
+            <div class="filter-section">
+                <div class="filter-group">
+                    <label for="minPrice" data-i18n="priceRange">Price Range ($)</label>
+                    <input type="number" id="minPrice" placeholder="Min" min="0" step="0.01" />
+                    <span style="color:#666">—</span>
+                    <input type="number" id="maxPrice" placeholder="Max" min="0" step="0.01" />
+                    <button class="btn-filter" id="applyPriceFilter" type="button" data-i18n="btnFilter">Filter</button>
+                    <button class="btn-reset" id="resetPriceFilter" type="button" data-i18n="btnReset">Reset</button>
                 </div>
-                <button type="button" class="detail-buy-btn" id="detailBuyBtn">
-                    <span data-i18n="buyBtn">Buy Now</span>
-                    <i class="fas fa-arrow-right"></i>
-                </button>
             </div>
         </div>
-    </div>
 
-    <!-- 代购选择弹窗 -->
-    <div class="modal-overlay" id="agentModal">
-        <div class="modal-card">
-            <button class="close-btn" id="closeAgentModalBtn"
-                onclick="document.getElementById('agentModal').classList.remove('active')">
-                <i class="fas fa-times"></i>
-            </button>
-            <div class="modal-title" data-i18n="chooseAgent">Select Agent to Buy</div>
-            <div class="modal-subtitle" data-i18n="agentSubtitle">Choose your preferred purchasing platform</div>
-            <div class="agent-list" id="agentList"></div>
+        <div class="cat-label">Categories</div>
+        <nav class="category-nav" id="categoryNav">
+            <button type="button" class="category-btn active" data-category="all" data-i18n="catAll">ALL</button>
+            <button type="button" class="category-btn" data-category="shoes" data-i18n="catShoes">SHOES</button>
+            <button type="button" class="category-btn" data-category="boots" data-i18n="catBoots">BOOTS</button>
+            <button type="button" class="category-btn" data-category="shorts" data-i18n="catShorts">SHORTS</button>
+            <button type="button" class="category-btn" data-category="pants" data-i18n="catPants">PANTS</button>
+            <button type="button" class="category-btn" data-category="shirts" data-i18n="catShirts">SHIRTS</button>
+            <button type="button" class="category-btn" data-category="t-shirt" data-i18n="catTshirt">T-SHIRTS</button>
+            <button type="button" class="category-btn" data-category="long-sleeve-tee" data-i18n="catLongSleeve">LONG SLEEVE</button>
+            <button type="button" class="category-btn" data-category="sweater" data-i18n="catSweater">SWEATERS</button>
+            <button type="button" class="category-btn" data-category="hoodies" data-i18n="catHoodies">HOODIES</button>
+            <button type="button" class="category-btn" data-category="jackets" data-i18n="catJackets">JACKETS</button>
+            <button type="button" class="category-btn" data-category="down-jacket" data-i18n="catDownJacket">DOWN JACKETS</button>
+            <button type="button" class="category-btn" data-category="accessories" data-i18n="catAccessories">ACCESSORIES</button>
+            <button type="button" class="category-btn" data-category="backpack" data-i18n="catBackpack">BACKPACKS</button>
+            <button type="button" class="category-btn" data-category="hat" data-i18n="catHat">HATS</button>
+            <button type="button" class="category-btn" data-category="other" data-i18n="catOther">OTHER</button>
+        </nav>
+
+        <div class="banner">
+            <div class="banner-left">
+                <div class="banner-title">
+                    <span data-i18n="bannerTitle1">Register to get</span>
+                    <span class="highlight">$450</span>
+                    <span data-i18n="bannerTitle2">Coupons</span>
+                </div>
+                <div class="banner-sub" data-i18n="bannerSub">New user exclusive · Limited time · Sitewide</div>
+            </div>
+            <div class="banner-codes">
+                <span class="code-badge">
+                    <span>🎟️ <strong id="bannerCoupon1">PICKLE</strong> · <span id="bannerDiscount1">$15 off</span></span>
+                    <button class="copy-btn" type="button" data-copy="PICKLE" title="Copy code"><i class="far fa-copy"></i></button>
+                </span>
+                <span class="code-badge">
+                    <span>🎟️ <strong id="bannerCoupon2">PICKLE20</strong> · <span id="bannerDiscount2">20% off</span></span>
+                    <button class="copy-btn" type="button" data-copy="PICKLE20" title="Copy code"><i class="far fa-copy"></i></button>
+                </span>
+            </div>
         </div>
-    </div>
+    </aside>
 
-    <!-- 求购登记弹窗 -->
-    <div class="modal-overlay" id="sourcingModal">
-        <div class="modal-card" style="text-align:left;">
-            <button class="close-btn" id="closeSourcingModalBtn"
-                onclick="document.getElementById('sourcingModal').classList.remove('active')">
-                <i class="fas fa-times"></i>
-            </button>
-            <div class="modal-title" data-i18n="sourcingTitle">Submit Sourcing Request</div>
-            <div class="modal-subtitle" data-i18n="sourcingSubtitle">Can't find an item? Tell us the link, size, or reference.</div>
-            <form class="sourcing-form" id="sourcingForm">
-                <label>
-                    <span data-i18n="sourcingName">Product Name *</span>
-                    <input type="text" name="product_name" required placeholder="e.g. AMI Paris Red Heart Sweater" />
-                </label>
-                <label>
-                    <span data-i18n="sourcingUrl">Reference URL / Weidian Link</span>
-                    <input type="url" name="reference_url" placeholder="https://weidian.com/item.html?itemID=..." />
-                </label>
-                <label>
-                    <span data-i18n="sourcingStyle">Style Edit</span>
-                    <select name="style_slug" id="sourcingStyleSelect">
-                        <option value="">-- Select Style --</option>
-                        <option value="british">英伦 / BRITISH EDIT</option>
-                        <option value="street">美式街头 / STREET EDIT</option>
-                        <option value="subculture">亚文化 / SUBCULTURE EDIT</option>
-                        <option value="oldmoney">老钱 / OLD MONEY EDIT</option>
-                        <option value="gorpcore">户外机能 / GORPCORE EDIT</option>
-                    </select>
-                </label>
-                <label>
-                    <span data-i18n="sourcingPrice">Target Price ($)</span>
-                    <input type="number" name="target_price" min="0" step="0.01" placeholder="e.g. 35" />
-                </label>
-                <label>
-                    <span data-i18n="sourcingSize">Size / Color</span>
-                    <input type="text" name="size_color" placeholder="e.g. L / Black" />
-                </label>
-                <label>
-                    <span data-i18n="sourcingContact">Contact (Discord / Email / WhatsApp) *</span>
-                    <input type="text" name="contact_info" required placeholder="Discord ID or Email" />
-                </label>
-                <label>
-                    <span data-i18n="sourcingNote">Notes</span>
-                    <textarea name="note" rows="2" placeholder="Additional requirements..."></textarea>
-                </label>
-                <button type="submit" class="sourcing-submit-btn" data-i18n="sourcingSubmit">Submit Request</button>
-            </form>
+    <main class="main-stage">
+        <div class="stage-topbar">
+            <div class="stage-heading">
+                <span class="red-pill">QC</span>
+                <span>KAKOBUY / FINDS CATALOG</span>
+            </div>
+            <div class="stage-actions">
+                <button type="button" class="btn-sourcing" id="openSourcingBtn" data-i18n="sourcingBtn">Sourcing Request</button>
+                <a href="#" class="btn-guide" id="guideBtn"><span data-i18n="buyingGuide">Buying Guide</span></a>
+                <a href="#" target="_blank" class="btn-signup js-signup-link" data-i18n="signupNav">Sign Up</a>
+            </div>
         </div>
-    </div>
 
-    <!-- QC 大图灯箱 -->
-    <div class="lightbox-overlay" id="imageLightbox">
-        <button class="lightbox-close" id="lightboxCloseBtn"
-            onclick="document.getElementById('imageLightbox').classList.remove('active')">
+        <div class="style-edit-bar">
+            <div class="style-edit-tabs" id="styleEditTabs"></div>
+            <div class="sort-toolbar">
+                <div class="sort-pills">
+                    <button type="button" class="sort-pill active" data-sort="default" onclick="setSortMode('default')" data-i18n="sortDefault">Default</button>
+                    <button type="button" class="sort-pill" data-sort="likes" onclick="setSortMode('likes')" data-i18n="sortLikes">Most Liked</button>
+                    <button type="button" class="sort-pill" data-sort="trending" onclick="setSortMode('trending')" data-i18n="sortTrending">Trending</button>
+                </div>
+                <div class="trending-strip" id="trendingStrip"></div>
+            </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+            <div class="loading-message" data-i18n="loading">⏳ Loading products...</div>
+        </div>
+
+        <div class="pagination" id="pagination"></div>
+    </main>
+</div>
+
+<a href="#" target="_blank" class="fixed-signup-btn js-signup-link">
+    <i class="fas fa-gift"></i>
+    <span data-i18n="signupFixed">🎁 Sign Up Bonus</span>
+</a>
+
+<button id="backToTopBtn" class="back-to-top" title="Back to top" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- 注册提示弹窗（内联兜底关闭，防锁屏） -->
+<div class="modal-overlay active" id="signupPromptModal">
+    <div class="modal-card">
+        <button class="close-btn" id="closeSignupModalBtn" type="button" aria-label="Close"
+            onclick="document.getElementById('signupPromptModal').classList.remove('active')">
             <i class="fas fa-times"></i>
         </button>
-        <button class="lightbox-nav lightbox-prev" id="lightboxPrevBtn"><i class="fas fa-chevron-left"></i></button>
-        <img class="lightbox-img" id="lightboxImg" src="" alt="QC Preview" />
-        <button class="lightbox-nav lightbox-next" id="lightboxNextBtn"><i class="fas fa-chevron-right"></i></button>
-        <div class="lightbox-counter" id="lightboxCounter">1 / 1</div>
+        <div class="modal-title" data-i18n="signupModalTitle">🎁 Register & Get $450 Coupons</div>
+        <div class="modal-subtitle" data-i18n="signupModalSub">New user exclusive bonus on KakoBuy. Register via our partner link to unlock coupons and shipping discounts.</div>
+        <div class="signup-modal-actions">
+            <a href="#" target="_blank" class="signup-primary-btn js-signup-link" id="signupPromptBtn" data-i18n="signupModalBtn">Sign Up on KakoBuy</a>
+            <button type="button" class="signup-decline-btn" id="signupDeclineBtn"
+                onclick="document.getElementById('signupPromptModal').classList.remove('active')"
+                data-i18n="signupModalDecline">No thanks, continue browsing</button>
+        </div>
     </div>
+</div>
 
-    <script src="./app.js"></script>
+<!-- 商品详情 & QC 展示弹窗 -->
+<div class="modal-overlay" id="productDetailModal">
+    <div class="modal-card detail-modal-card">
+        <div class="detail-header">
+            <div class="detail-header-title">
+                <i class="fas fa-camera"></i>
+                <span data-i18n="detailModalTitle">Product Details & QC Photos</span>
+            </div>
+            <button class="close-btn" id="closeDetailModalBtn" type="button" aria-label="Close"
+                onclick="document.getElementById('productDetailModal').classList.remove('active')">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="detail-body" id="detailBody"></div>
+        <div class="detail-footer">
+            <div class="detail-footer-price">
+                <span class="label" data-i18n="detailFooterPriceLabel">Product Price</span>
+                <span class="val" id="detailFooterPrice">$0.00</span>
+            </div>
+            <button type="button" class="detail-buy-btn" id="detailBuyBtn">
+                <span data-i18n="buyBtn">Buy Now</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- 代购选择弹窗 -->
+<div class="modal-overlay" id="agentModal">
+    <div class="modal-card">
+        <button class="close-btn" id="closeAgentModalBtn" type="button" aria-label="Close"
+            onclick="document.getElementById('agentModal').classList.remove('active')">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="modal-title" data-i18n="chooseAgent">Select Agent to Buy</div>
+        <div class="modal-subtitle" data-i18n="agentSubtitle">Choose your preferred purchasing platform</div>
+        <div class="agent-list" id="agentList"></div>
+    </div>
+</div>
+
+<!-- 求购登记弹窗 -->
+<div class="modal-overlay" id="sourcingModal">
+    <div class="modal-card" style="text-align:left;">
+        <button class="close-btn" id="closeSourcingModalBtn" type="button" aria-label="Close"
+            onclick="document.getElementById('sourcingModal').classList.remove('active')">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="modal-title" data-i18n="sourcingTitle">Submit Sourcing Request</div>
+        <div class="modal-subtitle" data-i18n="sourcingSubtitle">Can't find an item? Tell us the link, size, or reference.</div>
+        <form class="sourcing-form" id="sourcingForm">
+            <label>
+                <span data-i18n="sourcingName">Product Name *</span>
+                <input type="text" name="product_name" required placeholder="e.g. AMI Paris Red Heart Sweater" />
+            </label>
+            <label>
+                <span data-i18n="sourcingUrl">Reference URL / Weidian Link</span>
+                <input type="url" name="reference_url" placeholder="https://weidian.com/item.html?itemID=..." />
+            </label>
+            <label>
+                <span data-i18n="sourcingStyle">Style Edit</span>
+                <select name="style_slug" id="sourcingStyleSelect">
+                    <option value="">-- Select Style --</option>
+                    <option value="british">英伦 / BRITISH EDIT</option>
+                    <option value="street">美式街头 / STREET EDIT</option>
+                    <option value="subculture">亚文化 / SUBCULTURE EDIT</option>
+                    <option value="oldmoney">老钱 / OLD MONEY EDIT</option>
+                    <option value="gorpcore">户外机能 / GORPCORE EDIT</option>
+                </select>
+            </label>
+            <label>
+                <span data-i18n="sourcingPrice">Target Price ($)</span>
+                <input type="number" name="target_price" min="0" step="0.01" placeholder="e.g. 35" />
+            </label>
+            <label>
+                <span data-i18n="sourcingSize">Size / Color</span>
+                <input type="text" name="size_color" placeholder="e.g. L / Black" />
+            </label>
+            <label>
+                <span data-i18n="sourcingContact">Contact (Discord / Email / WhatsApp) *</span>
+                <input type="text" name="contact_info" required placeholder="Discord ID or Email" />
+            </label>
+            <label>
+                <span data-i18n="sourcingNote">Notes</span>
+                <textarea name="note" rows="2" placeholder="Additional requirements..."></textarea>
+            </label>
+            <button type="submit" class="sourcing-submit-btn" data-i18n="sourcingSubmit">Submit Request</button>
+        </form>
+    </div>
+</div>
+
+<!-- QC 大图灯箱 -->
+<div class="lightbox-overlay" id="imageLightbox">
+    <button class="lightbox-close" id="lightboxCloseBtn" type="button" aria-label="Close"
+        onclick="document.getElementById('imageLightbox').classList.remove('active')">
+        <i class="fas fa-times"></i>
+    </button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrevBtn" type="button" aria-label="Previous">
+        <i class="fas fa-chevron-left"></i>
+    </button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="QC Preview" />
+    <button class="lightbox-nav lightbox-next" id="lightboxNextBtn" type="button" aria-label="Next">
+        <i class="fas fa-chevron-right"></i>
+    </button>
+    <div class="lightbox-counter" id="lightboxCounter">1 / 1</div>
+</div>
+
+<script src="./app.js"></script>
 </body>
 </html>
