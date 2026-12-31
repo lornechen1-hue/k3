@@ -24,7 +24,7 @@
                     </div>
                 </div>
                 <div class="nav-top-actions">
-                    <select class="lang-select" id="langSelect" onchange="changeLanguage(this.value)">
+                    <select class="lang-select" id="langSelect">
                         <option value="en">English</option>
                         <option value="zh">中文</option>
                         <option value="es">Español</option>
@@ -138,29 +138,36 @@
         </main>
     </div>
 
+    <!-- 固定注册按钮 -->
     <a href="#" target="_blank" class="fixed-signup-btn js-signup-link">
         <i class="fas fa-gift"></i>
         <span data-i18n="signupFixed">🎁 Sign Up Bonus</span>
     </a>
 
+    <!-- 回到顶部 -->
     <button id="backToTopBtn" class="back-to-top" title="Back to top" aria-label="Back to top">
         <i class="fas fa-chevron-up"></i>
     </button>
 
-    <!-- 注册提示弹窗 -->
+    <!-- 注册弹窗（内联兜底关闭，防卡死） -->
     <div class="modal-overlay active" id="signupPromptModal">
         <div class="modal-card">
-            <button class="close-btn" id="closeSignupModalBtn" aria-label="Close"><i class="fas fa-times"></i></button>
+            <button class="close-btn" id="closeSignupModalBtn" aria-label="Close"
+                onclick="document.getElementById('signupPromptModal').classList.remove('active')">
+                <i class="fas fa-times"></i>
+            </button>
             <div class="modal-title" data-i18n="signupModalTitle">🎁 Register & Get $450 Coupons</div>
             <div class="modal-subtitle" data-i18n="signupModalSub">New user exclusive bonus on KakoBuy. Register via our partner link to unlock coupons and shipping discounts.</div>
             <div class="signup-modal-actions">
                 <a href="#" target="_blank" class="signup-primary-btn js-signup-link" id="signupPromptBtn" data-i18n="signupModalBtn">Sign Up on KakoBuy</a>
-                <button type="button" class="signup-decline-btn" id="signupDeclineBtn" data-i18n="signupModalDecline">No thanks, continue browsing</button>
+                <button type="button" class="signup-decline-btn" id="signupDeclineBtn"
+                    onclick="document.getElementById('signupPromptModal').classList.remove('active')"
+                    data-i18n="signupModalDecline">No thanks, continue browsing</button>
             </div>
         </div>
     </div>
 
-    <!-- 商品详情与 QC 弹窗 -->
+    <!-- 商品详情 & QC 弹窗 -->
     <div class="modal-overlay" id="productDetailModal">
         <div class="modal-card detail-modal-card">
             <div class="detail-header">
@@ -168,7 +175,10 @@
                     <i class="fas fa-camera"></i>
                     <span data-i18n="detailModalTitle">Product Details & QC Photos</span>
                 </div>
-                <button class="close-btn" id="closeDetailModalBtn" aria-label="Close"><i class="fas fa-times"></i></button>
+                <button class="close-btn" id="closeDetailModalBtn"
+                    onclick="document.getElementById('productDetailModal').classList.remove('active')">
+                    <i class="fas fa-times"></i>
+                </button>
             </div>
             <div class="detail-body" id="detailBody"></div>
             <div class="detail-footer">
@@ -187,7 +197,10 @@
     <!-- 代购选择弹窗 -->
     <div class="modal-overlay" id="agentModal">
         <div class="modal-card">
-            <button class="close-btn" id="closeAgentModalBtn"><i class="fas fa-times"></i></button>
+            <button class="close-btn" id="closeAgentModalBtn"
+                onclick="document.getElementById('agentModal').classList.remove('active')">
+                <i class="fas fa-times"></i>
+            </button>
             <div class="modal-title" data-i18n="chooseAgent">Select Agent to Buy</div>
             <div class="modal-subtitle" data-i18n="agentSubtitle">Choose your preferred purchasing platform</div>
             <div class="agent-list" id="agentList"></div>
@@ -197,10 +210,13 @@
     <!-- 求购登记弹窗 -->
     <div class="modal-overlay" id="sourcingModal">
         <div class="modal-card" style="text-align:left;">
-            <button class="close-btn" id="closeSourcingModalBtn" aria-label="Close"><i class="fas fa-times"></i></button>
+            <button class="close-btn" id="closeSourcingModalBtn"
+                onclick="document.getElementById('sourcingModal').classList.remove('active')">
+                <i class="fas fa-times"></i>
+            </button>
             <div class="modal-title" data-i18n="sourcingTitle">Submit Sourcing Request</div>
             <div class="modal-subtitle" data-i18n="sourcingSubtitle">Can't find an item? Tell us the link, size, or reference.</div>
-            <form class="sourcing-form" id="sourcingForm" onsubmit="submitSourcingForm(event)">
+            <form class="sourcing-form" id="sourcingForm">
                 <label>
                     <span data-i18n="sourcingName">Product Name *</span>
                     <input type="text" name="product_name" required placeholder="e.g. AMI Paris Red Heart Sweater" />
@@ -243,10 +259,13 @@
 
     <!-- QC 大图灯箱 -->
     <div class="lightbox-overlay" id="imageLightbox">
-        <button class="lightbox-close" id="lightboxCloseBtn" aria-label="Close"><i class="fas fa-times"></i></button>
-        <button class="lightbox-nav lightbox-prev" id="lightboxPrevBtn" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+        <button class="lightbox-close" id="lightboxCloseBtn"
+            onclick="document.getElementById('imageLightbox').classList.remove('active')">
+            <i class="fas fa-times"></i>
+        </button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrevBtn"><i class="fas fa-chevron-left"></i></button>
         <img class="lightbox-img" id="lightboxImg" src="" alt="QC Preview" />
-        <button class="lightbox-nav lightbox-next" id="lightboxNextBtn" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNextBtn"><i class="fas fa-chevron-right"></i></button>
         <div class="lightbox-counter" id="lightboxCounter">1 / 1</div>
     </div>
 
