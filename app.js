@@ -371,8 +371,13 @@ function getFilteredProducts() {
         if (priceMax !== null && p.displayPrice > priceMax) return false;
         return true;
     });
-    if (currentSort === 'likes') list.sort((a, b) => (b.likeCount - a.likeCount) || (b.trendScore - a.trendScore));
-    if (currentSort === 'trending') list.sort((a, b) => (b.trendScore - a.trendScore) || (b.likeCount - a.likeCount));
+
+    // 修改点：default 和 likes 都按点赞数从高到低优先排列
+    if (currentSort === 'trending') {
+        list.sort((a, b) => ((b.trendScore || 0) - (a.trendScore || 0)) || ((b.likeCount || 0) - (a.likeCount || 0)));
+    } else {
+        list.sort((a, b) => ((b.likeCount || 0) - (a.likeCount || 0)) || ((b.trendScore || 0) - (a.trendScore || 0)));
+    }
     return list;
 }
 
